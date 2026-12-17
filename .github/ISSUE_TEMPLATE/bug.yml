@@ -1,0 +1,27 @@
+name: "Bug"
+description: "Something that works wrong"
+labels: ["type: bug"]
+body:
+  - type: textarea
+    id: location
+    attributes:
+      label: "Where the error occurred"
+      placeholder: "I was on the ... page"
+    validations:
+      required: true
+  - type: textarea
+    id: actualBehavior
+    attributes:
+      label: "What actually happened"
+    validations:
+      required: true
+  - type: textarea
+    id: expectedBehavior
+    attributes:
+      label: "What should have happened"
+    validations:
+      required: true
+  - type: textarea
+    id: howToReproduce
+    attributes:
+      label: "Steps that reproduce the error"
