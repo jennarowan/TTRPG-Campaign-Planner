@@ -15,4 +15,4 @@ docker compose down             # stops it; the volume and data stay
 Will link to ADR
 
 ## Contributing
-These people [contributed](CONTRIBUTING.md) to the development of this application.
+[This](CONTRIBUTING.md) is how development of this application is run.
