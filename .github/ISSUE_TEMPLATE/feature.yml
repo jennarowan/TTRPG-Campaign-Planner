@@ -6,7 +6,7 @@ body:
     id: story
     attributes:
       label: "User story"
-      placeholder: "As a DM, I want to ..., so that ...""
+      placeholder: "As a DM, I want to ..., so that ..."
     validations:
       required: true
   - type: textarea
