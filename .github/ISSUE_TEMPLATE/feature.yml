@@ -1,22 +1,22 @@
-name: Feature
-description: Something a user can do that they can't do yet
+name: "Feature"
+description: "Something a user can do that they can't do yet"
 labels: ["type: feature"]
 body:
   - type: textarea
     id: story
     attributes:
       label: User story
-      placeholder: As a DM, I want to ..., so that ...
+      placeholder: "As a DM, I want to ..., so that ...""
     validations:
       required: true
   - type: textarea
     id: acceptance
     attributes:
       label: Acceptance criteria
-      placeholder: |
+      placeholder: "|
         Given ...
         When ...
-        Then ...
+        Then ..."
     validations:
       required: true
   - type: textarea
