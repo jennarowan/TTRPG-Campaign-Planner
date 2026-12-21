@@ -40,6 +40,7 @@ There should be at least a basic keyword search feature.
 
 ## Should
 - [ ] Allow DMs to run combat dynamically from an encounter's note page by modifying each creature's stats in realtime until all enemies are defeated
+- [ ] Contain basic templates when creating new pages based on what type of note is being created (pulled from the entity diagrams)
 
 ## Could
 - Allow upload of files
@@ -49,3 +50,4 @@ There should be at least a basic keyword search feature.
 - Implement accounts and player views
 - Connect to any external resources
 
+## User Stories
