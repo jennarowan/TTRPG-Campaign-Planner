@@ -32,7 +32,7 @@ The combat encounters section should allow the GM to plan out fights by adding e
 There should be at least a basic keyword search feature.
 
 ## Musts
-- [ ] Sections and pages for each basic note type listed in the above bullet point list
+- [ ] Separate sections for each campaign, with subsections and pages for each basic note type listed in the above bullet point list
 - [ ] Tags to connect them
 - [ ] Links back to the root page when a tag pulls one entity into the page for another
 - [ ] Keyword Search
@@ -51,3 +51,51 @@ There should be at least a basic keyword search feature.
 - Connect to any external resources
 
 ## User Stories
+
+### Basic Campaign Creation
+I need to be able to create unique campaigns full of sections and subpages across all categories relevant to a TTRPG.
+
+Given I am on the root page
+
+When I enter the name and description of a new campaign
+
+Then it should appear in my list
+  And it should have subheadings for various note types (characters, locations, quests, etc...)
+  And all data should be persistent in a database
+
+### Tag System
+I need to be able to apply tags to any given entity that pull them into the pages they're tagged for.
+
+Given I am on the page for a specific entity
+
+When I apply a tag representing a different entity
+
+Then the first entity should be pulled into the page for the tagged entity
+
+### Links Between Tagged Items
+I need to be able to click on a tagged entity and be taken to the page for that entity.
+
+Given I am on the page for a specific entity
+
+When I click on a separate entity that has been tagged to appear on the page of the entity I am on
+
+Then I should be taken to the page for the entity I clicked on
+
+### Keyword Search
+I need to be able to search for something and have all pages containing that keyword appear.
+
+Given I am on a page containing a search interface
+
+When I enter a term to be searched
+
+Then I should be given a list of all pages that contain that term
+
+### Combat encounters
+I need to be able to create combat encounters with critical information on all relevant creatures and items.
+
+Given I am on the page for creating a combat encounter
+
+When I add a specific entity (like a goblin)
+  And that entity has a page of information in the relevant section (i.e. it exists in the underlying database)
+
+Then relevant information for that entity should be pulled into the encounter page
