@@ -23,7 +23,7 @@ Most, if not all, pages should have a tag system available.  For instance when y
 
 Inclusions on other pages should include a link back to the root page.
 
-Each page should also be able to link to files.  For instance the GM should be able to upload a map file and link it to a location so that the map shows on the page for that location.
+Each page could also be able to link to files.  For instance the GM should be able to upload a map file and link it to a location so that the map shows on the page for that location.
 
 If player access accounts are implemented, each page should have a feature that allows it to be shared with players (individually or all).  For instance when a player loots an item you could toggle the item's page to be shared so the player can access the full information for the item they just received.
 
@@ -38,5 +38,14 @@ There should be at least a basic keyword search feature.
 - [ ] Keyword Search
 - [ ] Combat encounter pages allow a DM to build combat by copying in core enemy info from the Enemies' pages (to include creating multiple instances of a single creature type)
 
+## Should
+- [ ] Allow DMs to run combat dynamically from an encounter's note page by modifying each creature's stats in realtime until all enemies are defeated
 
+## Could
+- Allow upload of files
+- Allow pasting of files from clipboard
+
+## Won't (for now, at least)
+- Implement accounts and player views
+- Connect to any external resources
 
