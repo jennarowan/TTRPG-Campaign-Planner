@@ -99,3 +99,83 @@ When I add a specific entity (like a goblin)
   And that entity has a page of information in the relevant section (i.e. it exists in the underlying database)
 
 Then relevant information for that entity should be pulled into the encounter page
+
+## Data Model Sketch
+```mermaid
+erDiagram
+	direction TB
+	CAMPAIGN {
+		string name  ""  
+		string description  ""  
+	}
+
+	NPC {
+		string name  ""  
+		string race  ""  
+		string class  ""  
+		int age  ""  
+		string location  ""  
+		string description  ""  
+	}
+
+	SESSION {
+		date date  ""  
+		string notes  ""  
+	}
+
+	LOCATION {
+		string name  ""  
+		string description  ""  
+	}
+
+	PLAYER {
+		string name  ""  
+		string race  ""  
+		string class  ""  
+		int age  ""  
+		string description  ""  
+	}
+
+	ENEMY {
+		string name  ""  
+		string race  ""  
+		string class  ""  
+		int age  ""  
+		string description  ""  
+	}
+
+	COMBAT {
+		string name  ""  
+		string description  ""  
+	}
+
+	QUEST {
+		string name  ""  
+		string description  ""  
+	}
+
+	PLOT {
+		string name  ""  
+		string description  ""  
+	}
+
+	FACTION {
+		string name  ""  
+		string description  ""  
+	}
+
+	ITEM {
+		string name  ""  
+		string description  ""  
+	}
+
+	CAMPAIGN||--o{SESSION:"has"
+	CAMPAIGN||--o{NPC:"has"
+	CAMPAIGN||--o{LOCATION:"has"
+
+	NPC}o--o{LOCATION:"appears at"
+    NPC||--o{ITEM:"has"
+    
+	SESSION}o--o{NPC:"features"
+	SESSION}o--o{LOCATION:"takes place at"
+```
