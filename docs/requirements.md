@@ -45,6 +45,7 @@ There should be at least a basic keyword search feature.
 ## Could
 - Allow upload of files
 - Allow pasting of files from clipboard
+- Allow GM to create custom fields on any database entity
 
 ## Won't (for now, at least)
 - Implement accounts and player views
@@ -105,68 +106,88 @@ Then relevant information for that entity should be pulled into the encounter pa
 erDiagram
 	direction TB
 	CAMPAIGN {
-		string name  ""  
-		string description  ""  
+		string name PK
+		string description
 	}
 
 	NPC {
-		string name  ""  
-		string race  ""  
-		string class  ""  
-		int age  ""  
-		string location  ""  
-		string description  ""  
+		string name PK
+		string race
+		string class
+		int age
+		string location
+		string description
+        string notes
+        string campaign FK
 	}
 
 	SESSION {
-		date date  ""  
-		string notes  ""  
+        int number PK
+		date date
+		string notes
+        string campaign FK
 	}
 
 	LOCATION {
-		string name  ""  
-		string description  ""  
+		string name PK
+		string description
+        string notes
+        string campaign FK
 	}
 
 	PLAYER {
-		string name  ""  
-		string race  ""  
-		string class  ""  
-		int age  ""  
-		string description  ""  
+		string name PK
+		string race
+		string class
+		int age
+		string description
+        string notes
+        string campaign FK
 	}
 
 	ENEMY {
-		string name  ""  
-		string race  ""  
-		string class  ""  
-		int age  ""  
-		string description  ""  
+		string name PK
+		string race
+		string class
+		int age
+		string description
+        string notes
+        string[] campaigns FK
 	}
 
 	COMBAT {
-		string name  ""  
-		string description  ""  
+		string name PK
+		string description
+        string notes
+        string campaign FK
 	}
 
 	QUEST {
-		string name  ""  
-		string description  ""  
+		string name PK
+		string description
+        string notes
+        string campaign FK
 	}
 
 	PLOT {
-		string name  ""  
-		string description  ""  
+		string name PK
+		string description
+        string notes
+        string campaign FK
 	}
 
 	FACTION {
-		string name  ""  
-		string description  ""  
+		string name PK
+		string description
+        string notes
+        string campaign FK
 	}
 
 	ITEM {
-		string name  ""  
-		string description  ""  
+		string name PK
+		string description
+        string notes
+        string[] campaigns FK
 	}
 
 	CAMPAIGN||--o{SESSION:"has"
@@ -175,7 +196,7 @@ erDiagram
 
 	NPC}o--o{LOCATION:"appears at"
     NPC||--o{ITEM:"has"
-    
+
 	SESSION}o--o{NPC:"features"
 	SESSION}o--o{LOCATION:"takes place at"
 ```
