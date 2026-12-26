@@ -1,11 +1,11 @@
-## Vision
+## **Vision**
 This web app is for game masters (GMs) running any flavor of table top roleplaying game (TTRPG).  It allows intelligent, expansive campaign planning with TTRPG focused features not found in general use applications.
 
-## Users
+## **Users**
 MVP: GMs, as a single user application with no login requirements
 Stretch goal: GMs and players both, via individual accounts
 
-## Brainstorm
+## **Brainstorm**
 I want places to track and keep notes on at least these items, per campaign:
 
 - Players
@@ -31,29 +31,29 @@ The combat encounters section should allow the GM to plan out fights by adding e
 
 There should be at least a basic keyword search feature.
 
-## Musts
+## **Musts**
 - [ ] Separate sections for each campaign, with subsections and pages for each basic note type listed in the above bullet point list
 - [ ] Tags to connect them
 - [ ] Links back to the root page when a tag pulls one entity into the page for another
 - [ ] Keyword Search
 - [ ] Combat encounter pages allow a DM to build combat by copying in core enemy info from the Enemies' pages (to include creating multiple instances of a single creature type)
 
-## Should
+## **Should**
 - [ ] Allow DMs to run combat dynamically from an encounter's note page by modifying each creature's stats in realtime until all enemies are defeated
 - [ ] Contain basic templates when creating new pages based on what type of note is being created (pulled from the entity diagrams)
 
-## Could
+## **Could**
 - Allow upload of files
 - Allow pasting of files from clipboard
 - Allow GM to create custom fields on any database entity
 - Feature a dice roller, either embedded in relevant pages or as a pop-out option
 
-## Won't
+## **Won't**
 - Focus on one specific game system
 
-## User Stories
+## **User Stories**
 
-### Basic Campaign Creation
+### **Basic Campaign Creation**
 I need to be able to create unique campaigns full of sections and subpages across all categories relevant to a TTRPG.
 
 Given I am on the root page
@@ -64,7 +64,7 @@ Then it should appear in my list
   And it should have subheadings for various note types (characters, locations, quests, etc...)
   And all data should be persistent in a database
 
-### Tag System
+### **Tag System**
 I need to be able to apply tags to any given entity that pull them into the pages they're tagged for.
 
 Given I am on the page for a specific entity
@@ -73,7 +73,7 @@ When I apply a tag representing a different entity
 
 Then the first entity should be pulled into the page for the tagged entity
 
-### Links Between Tagged Items
+### **Links Between Tagged Items**
 I need to be able to click on a tagged entity and be taken to the page for that entity.
 
 Given I am on the page for a specific entity
@@ -82,7 +82,7 @@ When I click on a separate entity that has been tagged to appear on the page of 
 
 Then I should be taken to the page for the entity I clicked on
 
-### Keyword Search
+### **Keyword Search**
 I need to be able to search for something and have all pages containing that keyword appear.
 
 Given I am on a page containing a search interface
@@ -91,7 +91,7 @@ When I enter a term to be searched
 
 Then I should be given a list of all pages that contain that term
 
-### Combat encounters
+### **Combat encounters**
 I need to be able to create combat encounters with critical information on all relevant creatures and items.
 
 Given I am on the page for creating a combat encounter
@@ -101,7 +101,7 @@ When I add a specific entity (like a goblin)
 
 Then relevant information for that entity should be pulled into the encounter page
 
-## Data Model Sketch
+## **Data Model Sketch**
 ```mermaid
 ---
 config:
@@ -274,11 +274,11 @@ erDiagram
   COMBAT}o--o{NPC:"features"
 ```
 
-## Non-functional requirements
+## **Non-functional requirements**
 - The whole app starts with `docker compose up` on a fresh clone plus a `.env`.
 - All config comes from environment variables. No secrets in the repo or in images.
 - Data survives a container restart.
 
-## Out of Scope
+## **Out of Scope**
 - Accounts/multi-user functionality
 - External connections
