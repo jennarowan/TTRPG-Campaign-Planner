@@ -103,100 +103,151 @@ Then relevant information for that entity should be pulled into the encounter pa
 
 ## Data Model Sketch
 ```mermaid
+---
+config:
+  theme: redux-dark-color
+  look: neo
+  fontFamily: '''Open Sans Variable'', sans-serif'
+  themeVariables:
+    fontFamily: '''Open Sans Variable'', sans-serif'
+---
 erDiagram
 	direction TB
 	CAMPAIGN {
-		string name PK
+    int id PK
+		string name
 		string description
 	}
 
 	NPC {
-		string name PK
+    int id PK
+		string name
 		string race
 		string class
 		int age
 		string location
 		string description
-        string notes
-        string campaign FK
+    string notes
+    int[] quests FK
+    int[] campaigns FK
 	}
 
 	SESSION {
-        int number PK
+    int id PK
+    int number
 		date date
 		string notes
-        string campaign FK
+    int campaign FK
 	}
 
 	LOCATION {
-		string name PK
+    int id PK
+		string name
 		string description
-        string notes
-        string campaign FK
+    string notes
+    int[] campaigns FK
 	}
 
 	PLAYER {
-		string name PK
+    int id PK
+		string name
 		string race
 		string class
 		int age
 		string description
-        string notes
-        string campaign FK
+    string notes
+    int[] items FK
+    int[] factions FK
+    int[] campaigns FK
 	}
 
 	ENEMY {
-		string name PK
+		int id PK
+    string name
 		string race
 		string class
 		int age
+    int hitPoints
 		string description
-        string notes
-        string[] campaigns FK
+    string notes
+    int[] items FK
+    int[] factions FK
+    int[] campaigns FK
 	}
 
 	COMBAT {
-		string name PK
-		string description
-        string notes
-        string campaign FK
+		int id PK
+    string location FK
+		string notes
+    int[] enemies FK
+    int campaign FK
 	}
 
 	QUEST {
-		string name PK
+    int id PK
+		string name
+    string questGiver FK
+    string location FK
 		string description
-        string notes
-        string campaign FK
+    string notes
+    int[] npcs FK
+    int[] locations FK
+    int[] enemies FK
+    int[] lootItems FK
+    int[] campaigns FK
 	}
 
-	PLOT {
-		string name PK
+	PLOTLINE {
+    int id PK
+		string name
 		string description
-        string notes
-        string campaign FK
+    string notes
+    int[] players FK
+    int[] npcs FK
+    int[] locations FK
+    int[] enemies FK
+    int[] campaigns FK
 	}
 
 	FACTION {
-		string name PK
+    int id PK
+		string name
 		string description
-        string notes
-        string campaign FK
+    string notes
+    int[] campaigns FK
 	}
 
 	ITEM {
-		string name PK
+    int id PK
+		string name
 		string description
-        string notes
-        string[] campaigns FK
+    string notes
+    int[] campaigns FK
 	}
 
 	CAMPAIGN||--o{SESSION:"has"
-	CAMPAIGN||--o{NPC:"has"
-	CAMPAIGN||--o{LOCATION:"has"
+	CAMPAIGN||--|{NPC:"has"
+	CAMPAIGN||--|{LOCATION:"has"
+  CAMPAIGN||--|{PLAYER:"has"
+  CAMPAIGN||--|{ENEMY:"has"
+  CAMPAIGN||--|{QUEST:"has"
+  CAMPAIGN||--|{PLOTLINE:"has"
+  CAMPAIGN||--|{FACTION:"has"
+  CAMPAIGN||--|{COMBAT:"has"
+
+  PLAYER}o--o{FACTION:"belongs to"
+  PLAYER}|--o{ITEM:"has"
 
 	NPC}o--o{LOCATION:"appears at"
-    NPC||--o{ITEM:"has"
+  NPC}o--o{QUEST:"gives"
+  NPC}|--o{ITEM:"has"
+  NPC}o--o{FACTION:"belongs to"
 
+  ENEMY}|--o{ITEM:"has"
+
+  SESSION}o--|{PLAYER:"features"
 	SESSION}o--o{NPC:"features"
-	SESSION}o--o{LOCATION:"takes place at"
+	SESSION}o--|{LOCATION:"takes place at"
+
+  COMBAT}o--|{ENEMY:"features"
 ```
