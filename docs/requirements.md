@@ -46,10 +46,10 @@ There should be at least a basic keyword search feature.
 - Allow upload of files
 - Allow pasting of files from clipboard
 - Allow GM to create custom fields on any database entity
+- Feature a dice roller, either embedded in relevant pages or as a pop-out option
 
-## Won't (for now, at least)
-- Implement accounts and player views
-- Connect to any external resources
+## Won't
+- Focus on one specific game system
 
 ## User Stories
 
@@ -273,3 +273,12 @@ erDiagram
   COMBAT}o--o{ENEMY:"features"
   COMBAT}o--o{NPC:"features"
 ```
+
+## Non-functional requirements
+- The whole app starts with `docker compose up` on a fresh clone plus a `.env`.
+- All config comes from environment variables. No secrets in the repo or in images.
+- Data survives a container restart.
+
+## Out of Scope
+- Accounts/multi-user functionality
+- External connections
