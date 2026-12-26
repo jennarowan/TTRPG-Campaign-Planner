@@ -112,142 +112,164 @@ config:
     fontFamily: '''Open Sans Variable'', sans-serif'
 ---
 erDiagram
-	direction TB
-	CAMPAIGN {
+  direction TB
+  CAMPAIGN {
     int id PK
-		string name
-		string description
-	}
+    string name
+    string description
+  }
 
-	NPC {
+  NPC {
     int id PK
-		string name
-		string race
-		string class
-		int age
-		string location
-		string description
+    string name
+    string race
+    string class
+    int age
+    int hitPoints
+    string description
     string notes
+    int[] locations FK
+    int[] items FK
     int[] quests FK
+    int[] factions FK
     int[] campaigns FK
-	}
+  }
 
-	SESSION {
+  SESSION {
     int id PK
     int number
-		date date
-		string notes
-    int campaign FK
-	}
-
-	LOCATION {
-    int id PK
-		string name
-		string description
+    date date
     string notes
-    int[] campaigns FK
-	}
-
-	PLAYER {
-    int id PK
-		string name
-		string race
-		string class
-		int age
-		string description
-    string notes
-    int[] items FK
-    int[] factions FK
-    int[] campaigns FK
-	}
-
-	ENEMY {
-		int id PK
-    string name
-		string race
-		string class
-		int age
-    int hitPoints
-		string description
-    string notes
-    int[] items FK
-    int[] factions FK
-    int[] campaigns FK
-	}
-
-	COMBAT {
-		int id PK
-    string location FK
-		string notes
+    int[] players FK
+    int[] npcs FK
     int[] enemies FK
+    int[] locations FK
     int campaign FK
-	}
+  }
 
-	QUEST {
+  LOCATION {
     int id PK
-		string name
+    string name
+    string description
+    string notes
+    int[] items FK
+    int[] campaigns FK
+  }
+
+  PLAYER {
+    int id PK
+    string name
+    string race
+    string class
+    int age
+    int hitPoints
+    string description
+    string notes
+    int[] items FK
+    int[] factions FK
+    int[] campaigns FK
+  }
+
+  ENEMY {
+    int id PK
+    string name
+    string race
+    string class
+    int age
+    int hitPoints
+    string description
+    string notes
+    int[] items FK
+    int[] factions FK
+    int[] quests FK
+    int[] campaigns FK
+  }
+
+  COMBAT {
+    int id PK
+    string location FK
+    string notes
+    int[] enemies FK
+    int[] npcs FK
+    int campaign FK
+  }
+
+  QUEST {
+    int id PK
+    string name
     string questGiver FK
     string location FK
-		string description
+    string description
     string notes
     int[] npcs FK
     int[] locations FK
     int[] enemies FK
     int[] lootItems FK
     int[] campaigns FK
-	}
+  }
 
-	PLOTLINE {
+  PLOTLINE {
     int id PK
-		string name
-		string description
+    string name
+    string description
     string notes
     int[] players FK
     int[] npcs FK
     int[] locations FK
     int[] enemies FK
-    int[] campaigns FK
-	}
+    int campaign FK
+  }
 
-	FACTION {
+  FACTION {
     int id PK
-		string name
-		string description
+    string name
+    string description
     string notes
     int[] campaigns FK
-	}
+  }
 
-	ITEM {
+  ITEM {
     int id PK
-		string name
-		string description
+    string name
+    string description
     string notes
     int[] campaigns FK
-	}
+  }
 
-	CAMPAIGN||--o{SESSION:"has"
-	CAMPAIGN||--|{NPC:"has"
-	CAMPAIGN||--|{LOCATION:"has"
-  CAMPAIGN||--|{PLAYER:"has"
-  CAMPAIGN||--|{ENEMY:"has"
-  CAMPAIGN||--|{QUEST:"has"
-  CAMPAIGN||--|{PLOTLINE:"has"
-  CAMPAIGN||--|{FACTION:"has"
-  CAMPAIGN||--|{COMBAT:"has"
+  CAMPAIGN||--o{SESSION:"has"
+  CAMPAIGN||--o{NPC:"has"
+  CAMPAIGN||--o{LOCATION:"has"
+  CAMPAIGN||--o{PLAYER:"has"
+  CAMPAIGN||--o{ENEMY:"has"
+  CAMPAIGN||--o{QUEST:"has"
+  CAMPAIGN||--o{PLOTLINE:"has"
+  CAMPAIGN||--o{FACTION:"has"
+  CAMPAIGN||--o{COMBAT:"has"
 
   PLAYER}o--o{FACTION:"belongs to"
-  PLAYER}|--o{ITEM:"has"
+  PLAYER}o--o{ITEM:"has"
 
-	NPC}o--o{LOCATION:"appears at"
-  NPC}o--o{QUEST:"gives"
-  NPC}|--o{ITEM:"has"
+  NPC}o--|{LOCATION:"appears at"
+  NPC}o--o{QUEST:"is involved with"
+  NPC}o--o{ITEM:"has"
   NPC}o--o{FACTION:"belongs to"
 
-  ENEMY}|--o{ITEM:"has"
+  ENEMY}o--o{ITEM:"has"
+  ENEMY}o--o{FACTION:"belongs to"
+  ENEMY}o--o{QUEST:"is involved with"
 
   SESSION}o--|{PLAYER:"features"
-	SESSION}o--o{NPC:"features"
-	SESSION}o--|{LOCATION:"takes place at"
+  SESSION}o--o{NPC:"features"
+  SESSION}o--o{ENEMY:"features"
+  SESSION}o--|{LOCATION:"takes place at"
 
-  COMBAT}o--|{ENEMY:"features"
+  LOCATION}o--o{ITEM:"has"
+
+  PLOTLINE}o--o{PLAYER:"features"
+  PLOTLINE}o--o{NPC:"features"
+  PLOTLINE}o--o{LOCATION:"features"
+  PLOTLINE}o--o{ENEMY:"features"
+
+  COMBAT}o--o{ENEMY:"features"
+  COMBAT}o--o{NPC:"features"
 ```
